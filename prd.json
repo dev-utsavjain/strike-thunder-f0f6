@@ -1,0 +1,236 @@
+{
+  "project_metadata": {
+    "project_name": "TaskFlow",
+    "project_type": "productivity",
+    "description": "A modern, clean to-do application that helps users organize and track their daily tasks with an intuitive interface and real-time updates.",
+    "core_purpose": "Simplify task management and boost productivity by providing an easy-to-use platform for creating, tracking, and managing to-do items",
+    "target_audience": "Individuals, students, professionals, and teams seeking a streamlined task management solution",
+    "key_features": [
+      "Create and manage tasks with titles and descriptions",
+      "Mark tasks as complete/incomplete with visual feedback",
+      "Filter tasks by status (all, active, completed)",
+      "Delete tasks with confirmation",
+      "Persistent data storage with database",
+      "Clean, modern UI with smooth animations"
+    ]
+  },
+  "frontend": {
+    "pages": [
+      {
+        "page_name": "Task Dashboard",
+        "route": "/",
+        "show_in_nav": true,
+        "nav_order": 1,
+        "purpose": "Main interface for viewing, adding, and managing all tasks with filtering capabilities",
+        "sections": ["Header with app title and total task count", "Task input form for adding new tasks", "Filter tabs (All, Active, Completed)", "Task list display with individual task cards", "Empty state illustration when no tasks exist"],
+        "content_notes": "The dashboard displays a centered container with the app logo and title at top, followed by an input field for new tasks with a prominent 'Add Task' button. Filter tabs allow users to switch between viewing all tasks, only active tasks, or only completed tasks. Each task appears as a card with checkbox, title, description preview, and delete button. Completed tasks show with strikethrough and muted colors.",
+        "data_needs": ["/api/tasks", "/api/tasks", "/api/tasks/:id", "/api/tasks/:id"],
+        "is_protected": false
+      },
+      {
+        "page_name": "About",
+        "route": "/about",
+        "show_in_nav": true,
+        "nav_order": 2,
+        "purpose": "Provide information about the app's features and purpose",
+        "sections": ["Hero section with app description", "Features grid highlighting key capabilities", "How it works section with simple steps", "Contact information"],
+        "content_notes": "Clean about page explaining TaskFlow's mission to simplify task management. Features displayed in a 3-column grid showing 'Easy Task Creation', 'Smart Filtering', and 'Persistent Storage'. How it works shows three steps: 'Add your task', 'Mark as complete', 'Stay organized'.",
+        "data_needs": [],
+        "is_protected": false
+      }
+    ],
+    "navigation": {
+      "type": "header",
+      "position": "top",
+      "style": "horizontal",
+      "has_logo": true,
+      "has_search": false,
+      "extra_items": ["Task Counter Badge"]
+    },
+    "theme": {
+      "design_dna": "GLASSMORPHISM",
+      "color_scheme": "light",
+      "primary_color": "#6366F1",
+      "secondary_color": "#8B5CF6",
+      "accent_color": "#EC4899",
+      "font_family": "Inter",
+      "font_type": "sans",
+      "border_radius": "lg",
+      "shadow_style": "soft",
+      "animation_style": "moderate",
+      "interaction_style": "subtle"
+    },
+    "components": [
+      {
+        "component_name": "TaskCard",
+        "type": "shared",
+        "used_on": ["Task Dashboard"],
+        "purpose": "Display individual task with checkbox, title, description, and delete functionality",
+        "props": ["task.id", "task.title", "task.description", "task.isCompleted", "onToggle", "onDelete"]
+      },
+      {
+        "component_name": "TaskInput",
+        "type": "shared",
+        "used_on": ["Task Dashboard"],
+        "purpose": "Form component for creating new tasks with title and description fields",
+        "props": ["onSubmit", "loading"]
+      },
+      {
+        "component_name": "FilterTabs",
+        "type": "shared",
+        "used_on": ["Task Dashboard"],
+        "purpose": "Tab navigation for switching between task filters (All, Active, Completed)",
+        "props": ["activeFilter", "onFilterChange", "taskCounts"]
+      },
+      {
+        "component_name": "EmptyState",
+        "type": "shared",
+        "used_on": ["Task Dashboard"],
+        "purpose": "Illustration and message shown when no tasks exist",
+        "props": ["filterType"]
+      },
+      {
+        "component_name": "TaskCounter",
+        "type": "shared",
+        "used_on": ["Task Dashboard", "Navigation"],
+        "purpose": "Display current count of active tasks",
+        "props": ["count"]
+      }
+    ],
+    "layout": {
+      "has_header": true,
+      "has_footer": true,
+      "has_sidebar": false,
+      "max_width": "container",
+      "spacing": "normal",
+      "footer_links": ["Privacy Policy", "Terms of Service", "Contact"]
+    }
+  },
+  "backend": {
+    "requires_backend": true,
+    "apis": [
+      {
+        "endpoint": "/api/tasks",
+        "method": "GET",
+        "purpose": "Retrieve all tasks with optional status filter",
+        "request_body": {},
+        "response": {
+          "tasks": "array of task objects",
+          "total": "number",
+          "active": "number",
+          "completed": "number"
+        },
+        "auth": false,
+        "used_by": ["Task Dashboard"]
+      },
+      {
+        "endpoint": "/api/tasks",
+        "method": "POST",
+        "purpose": "Create a new task",
+        "request_body": {
+          "title": "string (required, max 100 chars)",
+          "description": "string (optional, max 500 chars)"
+        },
+        "response": {
+          "id": "number",
+          "title": "string",
+          "description": "string",
+          "isCompleted": "boolean",
+          "createdAt": "string (ISO date)",
+          "updatedAt": "string (ISO date)"
+        },
+        "auth": false,
+        "used_by": ["Task Dashboard"]
+      },
+      {
+        "endpoint": "/api/tasks/:id",
+        "method": "PUT",
+        "purpose": "Update task completion status",
+        "request_body": {
+          "isCompleted": "boolean"
+        },
+        "response": {
+          "id": "number",
+          "title": "string",
+          "description": "string",
+          "isCompleted": "boolean",
+          "updatedAt": "string (ISO date)"
+        },
+        "auth": false,
+        "used_by": ["Task Dashboard"]
+      },
+      {
+        "endpoint": "/api/tasks/:id",
+        "method": "DELETE",
+        "purpose": "Delete a task permanently",
+        "request_body": {},
+        "response": {
+          "success": "boolean",
+          "message": "string"
+        },
+        "auth": false,
+        "used_by": ["Task Dashboard"]
+      }
+    ],
+    "database": {
+      "models": [
+        {
+          "model_name": "Task",
+          "fields": {
+            "id": "SERIAL PRIMARY KEY",
+            "title": "VARCHAR(100) NOT NULL",
+            "description": "VARCHAR(500)",
+            "is_completed": "BOOLEAN DEFAULT false",
+            "created_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP",
+            "updated_at": "TIMESTAMP DEFAULT CURRENT_TIMESTAMP"
+          },
+          "relationships": [],
+          "indexes": ["created_at", "is_completed"]
+        }
+      ]
+    },
+    "authentication": {
+      "required": false,
+      "type": "none",
+      "providers": [],
+      "protected_apis": []
+    },
+    "external_apis": [],
+    "file_storage": {
+      "required": false,
+      "types": [],
+      "max_size": ""
+    }
+  },
+  "technical_specs": {
+    "frontend": {
+      "framework": "React",
+      "routing": "react-router-dom",
+      "styling": "Tailwind CSS",
+      "state_management": "React Context",
+      "animation": "Framer Motion",
+      "dependencies": [
+        "react@^18.2.0",
+        "react-dom@^18.2.0",
+        "react-router-dom@^6.15.0",
+        "framer-motion",
+        "lucide-react",
+        "clsx",
+        "tailwind-merge"
+      ]
+    },
+    "backend": {
+      "framework": "Standard Library",
+      "database": "PostgreSQL",
+      "orm": "GORM",
+      "auth": "None",
+      "dependencies": [
+        "github.com/gorilla/mux",
+        "github.com/lib/pq",
+        "gorm.io/gorm",
+        "gorm.io/driver/postgres",
+        "github.com/rs/cors"
+      ]
+    }
+  }
+}

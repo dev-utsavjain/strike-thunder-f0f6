@@ -1,0 +1,163 @@
+{
+  "version": "1.0",
+  "generated_at": "2026-02-19T03:56:24.729283118Z",
+  "total_tasks": 13,
+  "completed_tasks": 3,
+  "failed_tasks": 0,
+  "status": "in_progress",
+  "tasks": [
+    {
+      "id": "task_001",
+      "category": "database",
+      "type": "model",
+      "title": "Task Model Schema",
+      "description": "Define the Task model using GORM with fields: id (SERIAL PRIMARY KEY), title (VARCHAR(100) NOT NULL), description (VARCHAR(500)), is_completed (BOOLEAN DEFAULT false), created_at (TIMESTAMP DEFAULT CURRENT_TIMESTAMP), updated_at (TIMESTAMP DEFAULT CURRENT_TIMESTAMP). Add indexes on created_at and is_completed fields. Use gorm.Model embedding for automatic timestamp handling.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "backend/models/Task.go"
+    },
+    {
+      "id": "task_002",
+      "category": "backend",
+      "type": "api",
+      "title": "GET /api/tasks Endpoint",
+      "description": "Implement GET /api/tasks handler using gorilla/mux. Accept optional query parameter 'status' (all|active|completed). Return JSON with active count, completed count, total count, and filtered tasks array. Use GORM to query Task model with appropriate WHERE clause based on status filter. No authentication required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/get_tasks.go"
+    },
+    {
+      "id": "task_003",
+      "category": "backend",
+      "type": "api",
+      "title": "POST /api/tasks Endpoint",
+      "description": "Implement POST /api/tasks handler to create new task. Validate required title (max 100 chars) and optional description (max 500 chars). Return full task object with id, title, description, isCompleted, createdAt, updatedAt as ISO strings. Use GORM Create method. No authentication required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/create_task.go"
+    },
+    {
+      "id": "task_004",
+      "category": "backend",
+      "type": "api",
+      "title": "PUT /api/tasks/:id Endpoint",
+      "description": "Implement PUT /api/tasks/:id handler to update task completion status. Accept JSON body with isCompleted boolean. Validate task exists, update using GORM Updates method, return updated task object. Handle 404 if task not found. No authentication required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/update_task.go"
+    },
+    {
+      "id": "task_005",
+      "category": "backend",
+      "type": "api",
+      "title": "DELETE /api/tasks/:id Endpoint",
+      "description": "Implement DELETE /api/tasks/:id handler to permanently delete a task. Use GORM Delete method. Return JSON with success boolean and message string. Handle 404 if task not found. No authentication required.",
+      "status": "pending",
+      "dependencies": [
+        "task_001"
+      ],
+      "file_path": "backend/routes/delete_task.go"
+    },
+    {
+      "id": "task_006",
+      "category": "frontend",
+      "type": "component",
+      "title": "TaskCard Component",
+      "description": "Create reusable TaskCard React component with glassmorphism styling using Tailwind CSS. Props: task.id, task.title, task.description, task.isCompleted, onToggle, onDelete. Display card with checkbox (lucide-react), title (strikethrough when completed), description preview, delete button. Use Framer Motion for subtle hover animations. Apply muted colors for completed state.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TaskCard.jsx"
+    },
+    {
+      "id": "task_007",
+      "category": "frontend",
+      "type": "component",
+      "title": "TaskInput Component",
+      "description": "Create TaskInput React component for creating new tasks. Props: onSubmit, loading. Form with two inputs: title (required, max 100 chars) and description (optional, max 500 chars). Submit button with 'Add Task' label and loading state. Use glassmorphism styling with primary color (#6366F1) for submit button. Include basic validation.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TaskInput.jsx"
+    },
+    {
+      "id": "task_008",
+      "category": "frontend",
+      "type": "component",
+      "title": "FilterTabs Component",
+      "description": "Create FilterTabs React component for task filtering. Props: activeFilter, onFilterChange, taskCounts. Display three tabs: All, Active, Completed. Show task count badge on each tab. Use glassmorphism styling with accent color (#EC4899) for active tab indicator. Smooth transition animations with Framer Motion.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/FilterTabs.jsx"
+    },
+    {
+      "id": "task_009",
+      "category": "frontend",
+      "type": "component",
+      "title": "EmptyState Component",
+      "description": "Create EmptyState React component for no tasks scenario. Props: filterType. Display illustration (lucide-react icon), heading and message based on filter type. Use glassmorphism card with subtle animation. Messages: 'No tasks yet' (all), 'No active tasks' (active), 'No completed tasks' (completed).",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/EmptyState.jsx"
+    },
+    {
+      "id": "task_010",
+      "category": "frontend",
+      "type": "component",
+      "title": "TaskCounter Component",
+      "description": "Create TaskCounter React component to display active task count. Props: count. Small badge component showing number of active tasks. Use secondary color (#8B5CF6) for badge background with white text. Designed for navigation bar placement.",
+      "status": "pending",
+      "dependencies": [],
+      "file_path": "frontend/src/components/TaskCounter.jsx"
+    },
+    {
+      "id": "task_011",
+      "category": "frontend",
+      "type": "page",
+      "title": "Task Dashboard Page",
+      "description": "Create Task Dashboard page component at route '/'. Include: Header with app title and TaskCounter, TaskInput form, FilterTabs, TaskCard list with mapping, EmptyState when no tasks. Use React Context for state management. Fetch data from GET /api/tasks on mount and filter change. Handle POST /api/tasks for new tasks, PUT /api/tasks/:id for toggling, DELETE /api/tasks/:id for deletion. Apply glassmorphism theme with Inter font.",
+      "status": "completed",
+      "dependencies": [
+        "task_006",
+        "task_007",
+        "task_008",
+        "task_009",
+        "task_010"
+      ],
+      "file_path": "frontend/src/pages/TaskDashboard.jsx",
+      "started_at": "2026-02-19T03:56:27.155025507Z",
+      "completed_at": "2026-02-19T03:56:58.147034951Z"
+    },
+    {
+      "id": "task_012",
+      "category": "frontend",
+      "type": "page",
+      "title": "About Page",
+      "description": "Create About page component at route '/about'. Include: Hero section with app description, 3-column features grid (Easy Task Creation, Smart Filtering, Persistent Storage), How it works section with 3 steps, Contact information. Use glassmorphism cards with soft shadows. Include footer links (Privacy Policy, Terms of Service, Contact). Apply Inter font and primary/secondary colors.",
+      "status": "completed",
+      "dependencies": [],
+      "file_path": "frontend/src/pages/About.jsx",
+      "started_at": "2026-02-19T03:56:58.25647011Z",
+      "completed_at": "2026-02-19T03:57:22.86235317Z"
+    },
+    {
+      "id": "task_013",
+      "category": "frontend",
+      "type": "page",
+      "title": "App.jsx Root Component",
+      "description": "Create main App.jsx component with React Router setup. Routes: '/' -\u003e TaskDashboard, '/about' -\u003e About. Include header navigation with logo, app title, nav links (Dashboard, About), and TaskCounter badge. Apply global glassmorphism theme with Tailwind CSS. Theme config: primary #6366F1, secondary #8B5CF6, accent #EC4899, Inter font, large border radius, soft shadows, moderate animations. Context provider for task state management. CORS enabled for API calls to backend endpoints: GET/POST /api/tasks, PUT/DELETE /api/tasks/:id.",
+      "status": "completed",
+      "dependencies": [
+        "task_011",
+        "task_012"
+      ],
+      "file_path": "frontend/src/App.jsx",
+      "started_at": "2026-02-19T03:57:23.031143265Z",
+      "completed_at": "2026-02-19T03:57:28.369576971Z"
+    }
+  ]
+}
